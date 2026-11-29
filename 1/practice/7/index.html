@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Модуль 7. Флоаты</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Свойство float</h1>
+
+    <!-- float и теги, обтекание -->
+    <h2>1. float: left и float: right у картинки — обтекание текстом</h2>
+    <div class="parent clearfix">
+        <img src="smile.png" alt="" class="img-left">
+        <p>
+            Картинка с float: left прижимается к левому краю, а текст обтекает ее справа.
+            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptate officia
+            ratione voluptates perspiciatis qui, totam quibusdam vero accusamus quos corporis
+            dolores soluta optio iusto. Quisquam maiores voluptate atque inventore cupiditate!
+        </p>
+    </div>
+    <div class="parent clearfix">
+        <img src="smile.png" alt="" class="img-right">
+        <p>
+            Картинка с float: right прижимается к правому краю. Lorem ipsum dolor sit amet,
+            consectetur adipisicing elit. Voluptate officia ratione voluptates perspiciatis qui,
+            totam quibusdam vero accusamus quos corporis dolores soluta optio iusto.
+        </p>
+    </div>
+
+    <!-- float + margin/padding -->
+    <h2>2. Сочетание float, margin и padding</h2>
+    <div class="parent clearfix">
+        <img src="smile.png" alt="" class="img-left img-margin">
+        <p>
+            У картинки заданы margin (отступ от текста) и padding с границей.
+            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptate officia
+            ratione voluptates perspiciatis qui, totam quibusdam vero accusamus quos corporis
+            dolores soluta optio iusto. Quisquam maiores voluptate atque inventore cupiditate!
+        </p>
+    </div>
+
+    <!-- Проблема: родитель не растягивается -->
+    <h2>3. Проблема: родитель не растягивается по флоатам</h2>
+    <div class="parent">
+        <img src="smile.png" alt="" class="img-left">
+    </div>
+    <div class="parent">
+        Картинка из предыдущего блока налезла на этот блок.
+    </div>
+    <div class="reset"></div>
+
+    <!-- Отмена обтекания -->
+    <h2>4. Отмена обтекания: clear</h2>
+    <div class="parent">
+        <img src="smile.png" alt="" class="img-left">
+        text
+    </div>
+    <div class="parent clear-both">
+        Этот блок с clear: both — он не налезает на картинку.
+    </div>
+
+    <h2>5. Отдельный div с клиарфиксом</h2>
+    <div class="parent">
+        <img src="smile.png" alt="" class="img-left">
+        <p>Родитель растянулся вместе с картинкой благодаря пустому div ниже.</p>
+        <div class="clear"></div>
+    </div>
+    <div class="parent">
+        Следующий блок идет уже после картинки.
+    </div>
+
+    <h2>6. Клиарфикс через ::after</h2>
+    <div class="parent clearfix">
+        <img src="smile.png" alt="" class="img-left">
+        <p>Родитель с классом clearfix включает в себя флоатящие элементы.</p>
+    </div>
+    <div class="parent">
+        Следующий блок.
+    </div>
+
+    <!-- float для блоков -->
+    <h2>7. float для блоков: колонки</h2>
+    <div class="layout clearfix">
+        <div class="col col-1">Колонка 1</div>
+        <div class="col col-2">Колонка 2</div>
+        <div class="col col-3">Колонка 3</div>
+    </div>
+
+    <h2>8. Несколько блоков в ряд и родитель без текста</h2>
+    <div class="parent clearfix">
+        <div class="tile">1</div>
+        <div class="tile">2</div>
+        <div class="tile">3</div>
+        <div class="tile">4</div>
+        <div class="tile tile-right">5</div>
+    </div>
+    <p class="after">Абзац после блоков с флоатами.</p>
+</body>
+</html>

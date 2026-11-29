@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Модуль 3. Селекторы</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Селекторы CSS</h1>
+
+    <ul class="toc">
+        <li><a href="#relations">Родственные связи</a></li>
+        <li><a href="#inheritance">Наследование</a></li>
+        <li><a href="#grouping">Группировка</a></li>
+        <li><a href="#descendant">Потомки и дочерний селектор</a></li>
+        <li><a href="#classes">Классы, span и div</a></li>
+        <li><a href="#combos">Потомки и классы</a></li>
+        <li><a href="#ids">Селектор по id</a></li>
+        <li><a href="#together">Селекторы слитно</a></li>
+        <li><a href="#priority">Приоритет</a></li>
+        <li><a href="#siblings">Соседние, универсальный, атрибуты</a></li>
+        <li><a href="#links">Состояния ссылок</a></li>
+        <li><a href="#position">Выборка по позиции</a></li>
+    </ul>
+
+    <!-- 1. Родственные связи тегов -->
+    <section id="relations">
+        <h2>1. Родственные связи тегов</h2>
+        <ul>
+            <li>text <a href="#">link</a></li>
+            <li>text <a href="#"><b>bold link</b></a></li>
+        </ul>
+        <p>
+            Тег <code>a</code> — потомок <code>li</code> и <code>ul</code>.
+            Для <code>a</code> тег <code>li</code> — непосредственный родитель (отец),
+            а <code>ul</code> — дедушка. Тег <code>b</code> — потомок <code>a</code>,
+            <code>li</code> и <code>ul</code>, но непосредственный родитель у него только <code>a</code>.
+        </p>
+    </section>
+
+    <!-- 2. Наследование свойств -->
+    <section id="inheritance">
+        <h2>2. Наследование свойств</h2>
+        <p>
+            Этот абзац красный, и <i>курсив внутри</i> тоже красный (унаследовал color),
+            а вот <b>жирный текст</b> мы переопределили на синий.
+        </p>
+    </section>
+
+    <!-- 3. Группировка селекторов и общие свойства -->
+    <section id="grouping">
+        <h2>3. Группировка селекторов</h2>
+        <h3>Заголовок третьего уровня</h3>
+        <h4>Заголовок четвертого уровня</h4>
+        <p>Абзац: общий цвет вместе с заголовками и свои собственные свойства.</p>
+    </section>
+
+    <!-- 4. Селектор потомков и дочерний селектор -->
+    <section id="descendant">
+        <h2>4. Селектор потомков и дочерний селектор</h2>
+        <ul>
+            <li>text <i>italic</i></li>
+            <li>text <i>italic</i></li>
+        </ul>
+        <ol>
+            <li>text <i>italic</i></li>
+            <li>text <i>italic</i></li>
+        </ol>
+        <p>paragraph <b><i>bold italic (потомок, но не дочерний)</i></b></p>
+        <p>paragraph <i>just italic (дочерний)</i></p>
+    </section>
+
+    <!-- 5. Классы, span, div, группировка классов -->
+    <section id="classes">
+        <h2>5. Классы, теги span и div</h2>
+
+        <p class="eee">Абзац с классом eee</p>
+        <p class="zzz">Абзац с классом zzz</p>
+
+        <p>
+            В этом абзаце слово <span class="red">красное</span>, а слово
+            <span class="red">это</span> тоже.
+        </p>
+
+        <div class="block1">
+            <h3>Первый блок</h3>
+            <p>text</p>
+        </div>
+        <div class="block2">
+            <h3>Второй блок</h3>
+            <p>text</p>
+        </div>
+
+        <h3 class="header">h3 с классом header</h3>
+        <p class="header">p с классом header</p>
+        <h4 class="header">h4 с классом header</h4>
+
+        <p class="error large">Абзац с двумя классами: error и large</p>
+        <p class="success small">Абзац с двумя классами: success и small</p>
+        <p class="success large">Абзац с двумя классами: success и large</p>
+    </section>
+
+    <!-- 6. Селектор потомков и классы -->
+    <section id="combos">
+        <h2>6. Потомки и классы</h2>
+        <div class="box">
+            <h3 class="title">h3 с классом title внутри box</h3>
+            <p>Обычный абзац внутри box</p>
+            <h4 class="title">h4 с классом title внутри box</h4>
+            <p class="note">Абзац note внутри box</p>
+            <p>
+                Абзац с <span class="note">span.note</span> внутри
+                (выберет только <code>p .note</code>)
+            </p>
+        </div>
+        <p class="note">Абзац note вне box (не затронут)</p>
+    </section>
+
+    <!-- 7. Селектор по id -->
+    <section id="ids">
+        <h2>7. Селектор по id</h2>
+        <div id="elem">
+            <h3>Заголовок</h3>
+            <p class="text">+++</p>
+            <p class="text">+++</p>
+            <ul>
+                <li class="text">+++</li>
+                <li class="text">+++</li>
+                <li class="text">+++</li>
+                <li>---</li>
+                <li>---</li>
+            </ul>
+        </div>
+        <p class="text">--- (вне #elem)</p>
+
+        <div id="block" class="large">
+            <p>id задает цвет и шрифт, класс large — размер шрифта</p>
+        </div>
+    </section>
+
+    <!-- 8. Несколько селекторов слитно -->
+    <section id="together">
+        <h2>8. Несколько селекторов слитно</h2>
+        <p class="eee2">Только eee2</p>
+        <p class="zzz2">Только zzz2</p>
+        <p class="eee2 zzz2">eee2 и zzz2 одновременно (красный)</p>
+        <h4 class="eee2 zzz2">h4 с обоими классами</h4>
+
+        <div class="outer">
+            <p class="inner">inner внутри outer (отличается от .outer.inner)</p>
+        </div>
+        <div class="outer inner">
+            <p>div с обоими классами outer inner</p>
+        </div>
+
+        <div id="item" class="ccc">
+            <p>Выбирает #item.ccc</p>
+        </div>
+    </section>
+
+    <!-- 9. Приоритет селекторов -->
+    <section id="priority">
+        <h2>9. Приоритет селекторов</h2>
+        <p>Тег: чей цвет победит?</p>
+        <p class="prio">Тег + класс: победит класс</p>
+        <p class="prio" id="prio-id">Тег + класс + id: победит id</p>
+        <div class="wrap">
+            <p class="prio-2">Правило .wrap p.prio-2 (0,2,1) сильнее, чем .prio-2 (0,1,0)</p>
+        </div>
+    </section>
+
+    <!-- 10. Соседний, родственный, универсальный, атрибутные селекторы -->
+    <section id="siblings">
+        <h2>10. Соседний, родственный, универсальный и атрибутные селекторы</h2>
+        <div class="siblings">
+            <h3>Заголовок</h3>
+            <p>Соседний (<code>h3 + p</code>): сразу после h3</p>
+            <p>Родственный (<code>h3 ~ p</code>)</p>
+            <p>Родственный (<code>h3 ~ p</code>)</p>
+        </div>
+
+        <div class="universal">
+            <p>Внутри .universal универсальный селектор</p>
+            <ul>
+                <li>красит</li>
+                <li>абсолютно</li>
+                <li>все теги</li>
+            </ul>
+        </div>
+
+        <h3>Атрибуты</h3>
+        <input type="text" value="type=text">
+        <input type="submit" value="type=submit">
+        <br><br>
+        <a href="https://code.mu">https (^=)</a> |
+        <a href="http://example.com">http (^=)</a> |
+        <a href="file.pdf">pdf ($=)</a> |
+        <a href="docs/cat-photo.png">png ($=)</a> |
+        <a href="/cat/page.html" class="x">cat (*=)</a>
+    </section>
+
+    <!-- 11. Состояния ссылок -->
+    <section id="links">
+        <h2>11. Состояния ссылок</h2>
+        <p>
+            <a href="#links">Обычная ссылка (link, visited, hover, active)</a>
+        </p>
+        <p>
+            <a href="#links" class="btn">Ссылка с классом btn</a>
+        </p>
+        <ul class="menu">
+            <li><a href="#links">Главная</a></li>
+            <li><a href="#links" class="active">Блог</a></li>
+            <li><a href="#links">Контакты</a></li>
+        </ul>
+    </section>
+
+    <!-- 12. Выборка по позиции -->
+    <section id="position">
+        <h2>12. Выборка по позиции</h2>
+
+        <h3>first-child, last-child, nth-child</h3>
+        <ul class="list">
+            <li>1</li>
+            <li>2</li>
+            <li>3</li>
+            <li>4</li>
+            <li>5</li>
+            <li>6</li>
+            <li>7</li>
+        </ul>
+
+        <h3>only-child и empty</h3>
+        <div class="one">
+            <p>Единственный потомок</p>
+        </div>
+        <div class="one">
+            <p>Первый</p>
+            <p>Второй</p>
+        </div>
+        <p class="empty-demo"></p>
+        <p class="empty-demo">Непустой абзац</p>
+
+        <h3>first-of-type, nth-of-type и not</h3>
+        <div class="types">
+            <h4>Заголовок</h4>
+            <p>Первый абзац (first-of-type)</p>
+            <p>Второй абзац (nth-of-type(2))</p>
+            <p>Третий абзац</p>
+            <p class="skip">Абзац skip (not(.skip))</p>
+        </div>
+    </section>
+</body>
+</html>

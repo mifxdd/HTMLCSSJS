@@ -1,0 +1,103 @@
+body {
+    width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    font: 16px Arial;
+}
+
+h1, h2 {
+    text-align: center;
+}
+
+.parent {
+    margin-bottom: 15px;
+    padding: 10px;
+    border: 2px solid red;
+}
+
+img {
+    width: 100px;
+    height: 100px;
+}
+
+/* float у картинок */
+.img-left {
+    float: left;
+}
+.img-right {
+    float: right;
+}
+.img-margin {
+    margin: 0 15px 10px 0;
+    padding: 5px;
+    border: 1px solid #999;
+}
+
+/* 3. Просто сброс, чтобы следующая секция не пострадала от флоата выше */
+.reset {
+    clear: both;
+}
+
+/* 4. clear */
+.clear-both {
+    clear: both;
+}
+
+/* 5. Отдельный див с клиарфиксом */
+.clear {
+    clear: both;
+}
+
+/* 6. Клиарфикс через псевдоэлемент */
+.clearfix::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+/* 7. Колонки */
+.layout {
+    padding: 10px;
+    border: 2px solid #357;
+}
+.col {
+    height: 100px;
+    padding: 10px;
+    box-sizing: border-box;
+    border: 1px solid black;
+}
+.col-1 {
+    float: left;
+    width: 20%;
+    background: #fcc;
+}
+.col-2 {
+    float: left;
+    width: 60%;
+    background: #cfc;
+}
+.col-3 {
+    float: right;
+    width: 20%;
+    background: #ccf;
+}
+
+/* 8. Плитка */
+.tile {
+    float: left;
+    width: 100px;
+    height: 100px;
+    margin-right: 10px;
+    background: #cde;
+    border: 1px solid #357;
+    text-align: center;
+    line-height: 100px;
+    box-sizing: border-box;
+}
+.tile-right {
+    float: right;
+    margin-right: 0;
+}
+.after {
+    text-align: center;
+}

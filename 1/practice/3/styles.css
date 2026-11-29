@@ -1,0 +1,294 @@
+/* Общее оформление страницы */
+body {
+    width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    font: 16px/1.5 Arial;
+}
+
+h1, h2 {
+    text-align: center;
+}
+
+section {
+    margin-bottom: 40px;
+    padding: 15px;
+    border: 1px solid #ccc;
+}
+
+.toc a {
+    text-decoration: none;
+}
+
+/* 2. Наследование: color наследуется, но потомка можно переопределить */
+#inheritance p {
+    color: red;
+}
+#inheritance b {
+    color: blue;
+}
+
+/* 3. Группировка селекторов + общие свойства */
+#grouping h3, #grouping h4, #grouping p {
+    color: crimson;
+}
+#grouping p {
+    font-size: 18px;
+    text-align: justify;
+}
+
+/* 4. Селектор потомков и дочерний селектор */
+#descendant ul li {
+    color: red;
+}
+#descendant ol li {
+    color: green;
+}
+#descendant ul li i {
+    font-size: 24px;
+}
+#descendant p i {
+    color: gray;
+}
+#descendant p > i {
+    color: red;
+    font-size: 24px;
+}
+
+/* 5. Классы */
+.eee {
+    color: green;
+}
+.zzz {
+    color: red;
+}
+.red {
+    color: red;
+}
+.block1 {
+    color: red;
+}
+.block2 {
+    color: green;
+}
+h3.header {
+    font-size: 30px;
+}
+p.header {
+    font-size: 20px;
+    color: orange;
+}
+.error {
+    color: red;
+}
+.success {
+    color: green;
+}
+.large {
+    font-size: 24px;
+}
+.small {
+    font-size: 14px;
+}
+
+/* 6. Потомки и классы */
+.box h3 {
+    color: red;
+}
+.box .title {
+    font-family: "Courier New";
+}
+.box h3.title {
+    font-size: 26px;
+}
+.box h4.title {
+    font-size: 18px;
+    color: green;
+}
+.box p .note {
+    background: yellow;
+}
+p.note {
+    color: blue;
+}
+
+/* 7. Селектор по id */
+#elem h3 {
+    color: red;
+}
+#elem p.text {
+    color: green;
+}
+#elem li.text {
+    font-size: 30px;
+    color: blue;
+}
+#block {
+    color: purple;
+    font-family: Georgia;
+}
+#ids .large {
+    font-size: 22px;
+}
+
+/* 8. Несколько селекторов слитно */
+.eee2 {
+    color: green;
+}
+.zzz2 {
+    font-style: italic;
+}
+.eee2.zzz2 {
+    color: red;
+}
+h4.eee2.zzz2 {
+    font-size: 28px;
+}
+.outer .inner {
+    color: blue;
+}
+.outer.inner {
+    color: red;
+}
+#item.ccc {
+    background: #def;
+}
+
+/* 9. Приоритет: тег < класс < id */
+#priority p {
+    color: red;
+}
+#priority .prio {
+    color: green;
+}
+#priority #prio-id {
+    color: blue;
+}
+.wrap p.prio-2 {
+    color: purple;
+}
+.prio-2 {
+    color: orange;
+}
+
+/* 10. Соседний, родственный, универсальный, атрибуты */
+.siblings h3 + p {
+    color: red;
+    font-weight: bold;
+}
+.siblings h3 ~ p {
+    background: #eef;
+}
+.universal * {
+    color: green;
+}
+input[type="text"] {
+    border: 2px solid blue;
+}
+input[type="submit"] {
+    background: green;
+    color: white;
+}
+a[href^="https"] {
+    color: green;
+}
+a[href^="http:"] {
+    color: red;
+}
+a[href$=".pdf"] {
+    color: purple;
+}
+a[href$=".png"] {
+    color: orange;
+}
+a[href*="cat"] {
+    font-weight: bold;
+}
+
+/* 11. Состояния ссылок: порядок link, visited, hover, active важен */
+#links a:link {
+    color: blue;
+}
+#links a:visited {
+    color: purple;
+}
+#links a:hover {
+    color: red;
+    text-decoration: none;
+}
+#links a:active {
+    color: orange;
+}
+
+#links a.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    background: #357;
+    color: white;
+    text-decoration: none;
+}
+#links a.btn:hover {
+    background: #c33;
+}
+
+.menu {
+    list-style: none;
+    padding: 0;
+}
+.menu li {
+    display: inline-block;
+}
+.menu a {
+    padding: 5px 10px;
+    text-decoration: none;
+}
+.menu a:hover, .menu a.active {
+    background: #357;
+    color: white;
+}
+
+/* 12. Выборка по позиции */
+.list li:first-child {
+    color: red;
+}
+.list li:last-child {
+    color: blue;
+}
+.list li:nth-child(2) {
+    background: #fe9;
+}
+.list li:nth-child(odd) {
+    font-weight: bold;
+}
+.list li:nth-child(3n) {
+    text-decoration: underline;
+}
+.list li:nth-child(n+6) {
+    font-style: italic;
+}
+
+.one p:only-child {
+    color: green;
+    border: 1px solid green;
+}
+.empty-demo {
+    border: 1px solid #ccc;
+}
+.empty-demo:empty {
+    height: 20px;
+    background: #fcc;
+}
+
+.types p:first-of-type {
+    color: red;
+}
+.types p:nth-of-type(2) {
+    color: green;
+}
+.types p:last-of-type {
+    font-style: italic;
+}
+.types p:not(.skip) {
+    border-left: 4px solid #357;
+    padding-left: 8px;
+}

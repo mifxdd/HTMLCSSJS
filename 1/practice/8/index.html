@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Модуль 8. Флексы</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Flexbox</h1>
+
+    <h2>1. flex-direction</h2>
+    <p>row (по умолчанию)</p>
+    <div class="flex dir-row"><div>1</div><div>2</div><div>3</div></div>
+    <p>row-reverse</p>
+    <div class="flex dir-row-reverse"><div>1</div><div>2</div><div>3</div></div>
+    <p>column</p>
+    <div class="flex dir-column"><div>1</div><div>2</div><div>3</div></div>
+    <p>column-reverse</p>
+    <div class="flex dir-column-reverse"><div>1</div><div>2</div><div>3</div></div>
+
+    <h2>2. Выравнивание по главной оси (justify-content)</h2>
+    <p>flex-start</p>
+    <div class="flex jc-start"><div>1</div><div>2</div><div>3</div></div>
+    <p>flex-end</p>
+    <div class="flex jc-end"><div>1</div><div>2</div><div>3</div></div>
+    <p>center</p>
+    <div class="flex jc-center"><div>1</div><div>2</div><div>3</div></div>
+    <p>space-between</p>
+    <div class="flex jc-between"><div>1</div><div>2</div><div>3</div></div>
+    <p>space-around</p>
+    <div class="flex jc-around"><div>1</div><div>2</div><div>3</div></div>
+    <p>space-evenly</p>
+    <div class="flex jc-evenly"><div>1</div><div>2</div><div>3</div></div>
+
+    <h2>3. Выравнивание по поперечной оси (align-items)</h2>
+    <p>stretch (по умолчанию, блоки без высоты растягиваются)</p>
+    <div class="flex ai-stretch"><div>1</div><div>2</div><div>3</div></div>
+    <p>flex-start</p>
+    <div class="flex ai-start"><div>1</div><div>2</div><div>3</div></div>
+    <p>flex-end</p>
+    <div class="flex ai-end"><div>1</div><div>2</div><div>3</div></div>
+    <p>center</p>
+    <div class="flex ai-center"><div>1</div><div>2</div><div>3</div></div>
+    <p>center у блоков разной высоты</p>
+    <div class="flex ai-center ai-diff">
+        <div class="h-40">1</div>
+        <div class="h-80">2</div>
+        <div class="h-60">3</div>
+    </div>
+
+    <h2>4. Центрирование блока по обеим осям</h2>
+    <div class="flex center-both"><div class="center-block">По центру</div></div>
+
+    <h2>5. Практика: сочетание осей</h2>
+    <p>Меню: слева логотип, справа ссылки, все по центру по вертикали</p>
+    <div class="flex nav">
+        <div class="logo">LOGO</div>
+        <div class="nav-links">
+            <a href="#">Главная</a>
+            <a href="#">Блог</a>
+            <a href="#">Контакты</a>
+        </div>
+    </div>
+    <p>Три блока по углам: space-between + align-items</p>
+    <div class="flex corners">
+        <div class="h-40">1</div>
+        <div class="h-80">2</div>
+        <div class="h-40">3</div>
+    </div>
+
+    <h2>6. Выравнивание отдельного элемента (align-self)</h2>
+    <div class="flex self-parent">
+        <div>1</div>
+        <div class="self-start">align-self: flex-start</div>
+        <div class="self-center">align-self: center</div>
+        <div class="self-end">align-self: flex-end</div>
+        <div class="self-stretch">stretch</div>
+    </div>
+
+    <h2>7. Порядок блоков (order)</h2>
+    <div class="flex order-parent">
+        <div class="o3">1 (order: 3)</div>
+        <div class="o1">2 (order: 1)</div>
+        <div class="o2">3 (order: 2)</div>
+        <div class="o0">4 (order: 0)</div>
+    </div>
+</body>
+</html>

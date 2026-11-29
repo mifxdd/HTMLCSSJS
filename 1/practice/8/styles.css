@@ -1,0 +1,174 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    font: 16px Arial;
+}
+
+h1, h2 {
+    text-align: center;
+}
+
+p {
+    margin: 10px 0 5px;
+}
+
+.flex {
+    display: flex;
+    margin-bottom: 10px;
+    padding: 5px;
+    border: 2px solid #357;
+}
+
+.flex > div {
+    width: 80px;
+    padding: 10px;
+    margin: 5px;
+    text-align: center;
+    background: #cde;
+    border: 1px solid #357;
+}
+
+/* 1. direction */
+.dir-row {
+    flex-direction: row;
+}
+.dir-row-reverse {
+    flex-direction: row-reverse;
+}
+.dir-column {
+    flex-direction: column;
+}
+.dir-column-reverse {
+    flex-direction: column-reverse;
+}
+.dir-column > div, .dir-column-reverse > div {
+    width: 120px;
+}
+
+/* 2. justify-content */
+.jc-start {
+    justify-content: flex-start;
+}
+.jc-end {
+    justify-content: flex-end;
+}
+.jc-center {
+    justify-content: center;
+}
+.jc-between {
+    justify-content: space-between;
+}
+.jc-around {
+    justify-content: space-around;
+}
+.jc-evenly {
+    justify-content: space-evenly;
+}
+
+/* 3. align-items */
+.ai-stretch, .ai-start, .ai-end, .ai-center {
+    height: 120px;
+}
+.ai-stretch {
+    align-items: stretch;
+}
+.ai-start {
+    align-items: flex-start;
+}
+.ai-start > div, .ai-end > div, .ai-center > div {
+    height: 50px;
+}
+.ai-end {
+    align-items: flex-end;
+}
+.ai-center {
+    align-items: center;
+}
+.ai-diff {
+    height: 150px;
+}
+.ai-diff > .h-40 { height: 40px; }
+.ai-diff > .h-80 { height: 80px; }
+.ai-diff > .h-60 { height: 60px; }
+
+/* 4. Центрирование по двум осям */
+.center-both {
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+}
+.center-block {
+    width: 200px;
+    height: 60px;
+    background: #fdc;
+}
+
+/* 5. Практика */
+.nav {
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+.nav > .logo {
+    font: bold 24px Arial;
+    background: none;
+    border: none;
+}
+.nav > .nav-links {
+    display: flex;
+    width: auto;
+    padding: 0;
+    background: none;
+    border: none;
+}
+.nav-links a {
+    margin-left: 15px;
+    color: #357;
+    text-decoration: none;
+}
+.nav-links a:hover {
+    color: red;
+}
+.corners {
+    justify-content: space-between;
+    align-items: flex-end;
+    height: 120px;
+}
+.corners > .h-40 { height: 40px; }
+.corners > .h-80 { height: 80px; }
+
+/* 6. align-self */
+.self-parent {
+    align-items: center;
+    height: 180px;
+}
+.self-parent > div {
+    height: 50px;
+}
+.self-start {
+    align-self: flex-start;
+}
+.self-center {
+    align-self: center;
+}
+.self-end {
+    align-self: flex-end;
+}
+.self-parent > .self-stretch {
+    align-self: stretch;
+    height: auto;
+}
+
+/* 7. order */
+.o0 { order: 0; }
+.o1 { order: 1; }
+.o2 { order: 2; }
+.o3 { order: 3; }
+.order-parent > div {
+    width: 120px;
+}

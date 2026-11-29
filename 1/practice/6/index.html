@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Модуль 6. Позиционирование</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Фиксированный блок на всю ширину экрана -->
+    <div id="fixed-bar">position: fixed, width: 100% — всегда сверху экрана</div>
+
+    <div id="content">
+        <h1>Позиционирование</h1>
+
+        <h2>1. Абсолютное позиционирование (относительно окна)</h2>
+        <div class="area">
+            <p>Родитель без позиционирования.</p>
+            <div class="abs-window">absolute: top 120px, right 20px (относительно страницы)</div>
+        </div>
+
+        <h2>2. Относительное позиционирование</h2>
+        <div class="area">
+            <div class="static-box">static</div>
+            <div class="relative-box">relative: top 20px, left 40px (место сохраняется)</div>
+            <div class="static-box">static</div>
+        </div>
+
+        <h2>3. Абсолютное относительно родителя</h2>
+        <div class="area parent-relative">
+            parent: position: relative
+            <div class="abs-corner tl">top left</div>
+            <div class="abs-corner tr">top right</div>
+            <div class="abs-corner bl">bottom left</div>
+            <div class="abs-corner br">bottom right</div>
+        </div>
+
+        <h2>4. Абсолютное относительно абсолюта</h2>
+        <div class="area parent-absolute">
+            parent: position: absolute
+            <div class="abs-inner">absolute относительно родителя-абсолюта</div>
+        </div>
+        <!-- absolute-блок вынут из потока, поэтому место под него резервируем -->
+        <div class="spacer"></div>
+
+        <h2>5. Абсолютное без координат</h2>
+        <div class="area parent-relative">
+            parent: position: relative
+            <div class="abs-nocoords">absolute без координат остается на своем месте</div>
+            Текст за блоком
+        </div>
+
+        <h2>6. Центрирование через absolute</h2>
+        <div class="area parent-relative center-parent">
+            <div class="abs-center">по центру</div>
+        </div>
+
+        <h2>7. Отрицательные значения</h2>
+        <div class="area parent-relative negative-parent">
+            <div class="abs-negative">top: -15px; left: -15px</div>
+        </div>
+
+        <h2>8. Наложение по оси Z</h2>
+        <div class="area parent-relative z-parent">
+            <div class="z z1">z-index: 1</div>
+            <div class="z z2">z-index: 3</div>
+            <div class="z z3">z-index: 2</div>
+        </div>
+
+        <h2>9. Отрицательный z-index</h2>
+        <div class="area parent-relative z-parent">
+            <div class="z-neg-parent">
+                <div class="z-neg">z-index: -1 уходит под родителя</div>
+                Текст родителя
+            </div>
+        </div>
+
+        <p>
+            Много текста, чтобы страница прокручивалась и было видно, что fixed-блок
+            остается на месте, а все остальное уезжает вверх. Lorem ipsum dolor sit amet,
+            consectetur adipisicing elit. Voluptate officia ratione voluptates perspiciatis qui,
+            totam quibusdam vero accusamus quos corporis dolores soluta optio iusto.
+        </p>
+        <p>
+            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptate officia
+            ratione voluptates perspiciatis qui, totam quibusdam vero accusamus quos corporis
+            dolores soluta optio iusto.
+        </p>
+    </div>
+</body>
+</html>

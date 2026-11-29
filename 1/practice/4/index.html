@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Модуль 4. Оформление</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Оформление элементов</h1>
+
+    <!-- Фоновый цвет -->
+    <h2>Фоновый цвет</h2>
+    <div class="box bg-color">background: #ffe9a8</div>
+    <p class="bg-color-p">Абзац с фоном rgb(200, 230, 255)</p>
+
+    <!-- Границы -->
+    <h2>Стили границ</h2>
+    <div class="box b-solid">solid — сплошная</div>
+    <div class="box b-dotted">dotted — точечная</div>
+    <div class="box b-dashed">dashed — тире</div>
+    <div class="box b-ridge">ridge — выпуклая</div>
+    <div class="box b-double">double — двойная</div>
+
+    <h2>Свойство-сокращение border и границы по сторонам</h2>
+    <div class="box b-short">border: 3px solid green</div>
+    <div class="box b-sides">
+        Разные границы у сторон: top, right, bottom, left
+    </div>
+
+    <!-- Скругления -->
+    <h2>Скругление границ</h2>
+    <div class="box r-block">border-radius: 15px (граница и фон)</div>
+    <div class="box r-circle"></div>
+    <div class="box r-four">четыре значения: 10px 30px 60px 0</div>
+    <div class="box r-two">два значения: 40px 5px</div>
+    <div class="box r-three">три значения: 10px 40px 5px</div>
+    <div class="box r-percent">border-radius: 20%</div>
+    <div class="box r-percent-circle"></div>
+
+    <!-- Фоновые картинки -->
+    <h2>Фоновая картинка</h2>
+    <div class="bg-image bg-no-repeat">no-repeat</div>
+    <div class="bg-image bg-repeat">repeat (по умолчанию)</div>
+    <div class="bg-image bg-repeat-x">repeat-x</div>
+    <div class="bg-image bg-repeat-y">repeat-y</div>
+    <div class="bg-image bg-position">position: right bottom, size: 60px, no-repeat</div>
+    <div class="bg-image bg-cover">cover + center</div>
+
+    <!-- Маркеры списков ul -->
+    <h2>Маркеры списков ul</h2>
+    <ul class="ul-square"><li>square</li><li>square</li></ul>
+    <ul class="ul-circle"><li>circle</li><li>circle</li></ul>
+    <ul class="ul-disc"><li>disc</li><li>disc</li></ul>
+    <ul class="ul-none"><li>none</li><li>none</li></ul>
+
+    <!-- Маркеры списков ol -->
+    <h2>Маркеры списков ol</h2>
+    <div class="ol-wrap">
+        <ol class="ol-lower-roman"><li>lower-roman</li><li>lower-roman</li><li>lower-roman</li></ol>
+        <ol class="ol-upper-roman"><li>upper-roman</li><li>upper-roman</li><li>upper-roman</li></ol>
+        <ol class="ol-lower-alpha"><li>lower-alpha</li><li>lower-alpha</li><li>lower-alpha</li></ol>
+        <ol class="ol-upper-alpha"><li>upper-alpha</li><li>upper-alpha</li><li>upper-alpha</li></ol>
+        <ol class="ol-lower-greek"><li>lower-greek</li><li>lower-greek</li><li>lower-greek</li></ol>
+        <ol class="ol-zero"><li>decimal-leading-zero</li><li>decimal-leading-zero</li><li>decimal-leading-zero</li></ol>
+    </div>
+</body>
+</html>
